@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { getWidget, type WidgetConfig } from '@firstform/campus-hub-engine';
 import { AppIcon } from '@firstform/campus-hub-engine';
+import { widgetSurfaceStyle, widgetTheme } from '@firstform/campus-hub-widget-sdk';
 import {
   detectWidgetLayoutDiagnostics,
   EMPTY_WIDGET_LAYOUT_DIAGNOSTICS,
@@ -17,6 +18,8 @@ interface EditableWidgetProps {
     accent: string;
     background: string;
   };
+  /** Colours of the display's other tone, for a widget held in it. */
+  counterTheme?: EditableWidgetProps['theme'];
   onEdit: (widgetId: string) => void;
   onDelete: (widgetId: string) => void;
   onLayoutIssueChange?: (widgetId: string, hasLayoutIssue: boolean) => void;
@@ -25,6 +28,7 @@ interface EditableWidgetProps {
 export default function EditableWidget({
   widget,
   theme,
+  counterTheme,
   onEdit,
   onDelete,
   onLayoutIssueChange,
@@ -41,6 +45,7 @@ export default function EditableWidget({
   const contentRef = useRef<HTMLDivElement>(null);
 
   const widgetDef = getWidget(widget.type);
+  const ownTheme = widgetTheme(theme, widget.appearance, counterTheme);
   const WidgetComponent = widgetDef?.component;
   const hasLayoutIssue = hasWidgetLayoutIssue(layoutDiagnostics);
   const layoutIssueMessage = getWidgetLayoutIssueMessage(layoutDiagnostics);
@@ -299,10 +304,10 @@ export default function EditableWidget({
       <div
         ref={contentRef}
         className={`h-full rounded-xl overflow-hidden ${hasLayoutIssue ? 'ring-2 ring-inset ring-amber-400/80' : ''}`}
-        style={{ backgroundColor: `${theme.primary}40` }}
+        style={{ backgroundColor: `${theme.primary}40`, ...widgetSurfaceStyle(theme, ownTheme, widget.appearance) }}
         title={hasLayoutIssue ? layoutIssueMessage : undefined}
       >
-        <WidgetComponent config={widget.props} theme={theme} />
+        <WidgetComponent config={widget.props} theme={ownTheme} />
       </div>
 
       {/* Status badges sit bottom-left: widget titles live at the top, and

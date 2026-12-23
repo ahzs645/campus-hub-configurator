@@ -29,6 +29,7 @@ import {
   SourcePickerProvider,
   useSourcePicker,
   type SourcePickerFn,
+  type WidgetAppearance,
 } from '@firstform/campus-hub-widget-sdk';
 import type { GridStackItem } from '@firstform/campus-hub-engine';
 import EditableWidget from './EditableWidget';
@@ -594,6 +595,7 @@ export default function ConfigurePage({
     data: Record<string, unknown>,
     comingSoon: boolean,
     visibilityCondition?: SimpleVisibilityCondition,
+    appearance?: WidgetAppearance,
   ) => {
     setConfig((prev) => ({
       ...prev,
@@ -604,6 +606,7 @@ export default function ConfigurePage({
               props: data,
               comingSoon: comingSoon || undefined,
               visibilityCondition,
+              appearance,
             }
           : widget
       ),
@@ -766,13 +769,14 @@ export default function ConfigurePage({
         <EditableWidget
           widget={widget}
           theme={config.theme}
+          counterTheme={config.counterTheme}
           onEdit={handleEditWidget}
           onDelete={removeWidget}
           onLayoutIssueChange={handleLayoutIssueChange}
         />
       );
     },
-    [config.layout, config.theme, handleEditWidget, handleLayoutIssueChange, removeWidget]
+    [config.layout, config.theme, config.counterTheme, handleEditWidget, handleLayoutIssueChange, removeWidget]
   );
 
   const clampedMobileZoom = Math.min(
@@ -952,6 +956,8 @@ export default function ConfigurePage({
           initialData={editingWidget.props || {}}
           comingSoon={editingWidget.comingSoon}
           initialVisibilityCondition={editingWidget.visibilityCondition}
+          initialAppearance={editingWidget.appearance}
+          counterTheme={config.counterTheme}
           sources={sources}
           onSave={handleSaveWidgetOptions}
           onClose={() => setEditingWidget(null)}
