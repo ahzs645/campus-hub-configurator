@@ -799,7 +799,7 @@ export default function ConfigurePage({
         })
       : null;
 
-  const gridMargin = previewMetrics?.gridMargin ?? 4;
+  const gridMargin = previewMetrics?.gridMargin ?? 8;
   const cellHeight = previewMetrics?.cellHeight ?? 80;
   const contentScale = previewMetrics?.contentScale ?? 1;
 
