@@ -110,6 +110,32 @@ export default function SettingsTab({ config, setConfig, className, style, rende
         )}
       </div>
 
+      {/* No gaps */}
+      <div className="flex items-center justify-between">
+        <div>
+          <label className="block text-sm font-medium text-white/80">No gaps</label>
+          <p className="text-xs text-white/40">Widgets touch, with square corners</p>
+        </div>
+        {renderSwitch ? renderSwitch({ label: 'No gaps', description: 'Widgets touch, with square corners', checked: !!config.gapless, onChange: (checked) => setConfig((prev) => ({ ...prev, gapless: checked || undefined })) }) : (
+          <button
+            type="button"
+            role="switch"
+            aria-label="No gaps"
+            aria-checked={!!config.gapless}
+            onClick={() => setConfig((prev) => ({ ...prev, gapless: !prev.gapless || undefined }))}
+            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors flex-shrink-0 ${
+              config.gapless ? 'bg-[var(--ui-switch-on)]' : 'bg-[var(--ui-switch-off)]'
+            }`}
+          >
+            <span
+              className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                config.gapless ? 'translate-x-6' : 'translate-x-1'
+              }`}
+            />
+          </button>
+        )}
+      </div>
+
       {/* Coming Soon Toggle */}
       <div className="flex items-center justify-between">
         <div>
@@ -120,6 +146,7 @@ export default function SettingsTab({ config, setConfig, className, style, rende
           <button
             type="button"
             role="switch"
+            aria-label="Coming Soon"
             aria-checked={!!config.comingSoon}
             onClick={() => setConfig((prev) => ({ ...prev, comingSoon: !prev.comingSoon || undefined }))}
             className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors flex-shrink-0 ${

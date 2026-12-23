@@ -787,7 +787,6 @@ export default function ConfigurePage({
   const effectivePreviewHeight = isMobile ? previewSize.height * clampedMobileZoom : previewSize.height;
 
   // Calculate proportional margin so preview spacing matches the display at any size
-  // At 1080p reference: margin=8px → 16px inter-widget gap, 8px edge spacing
   const previewMetrics =
     effectivePreviewWidth > 0 && effectivePreviewHeight > 0
       ? resolveDisplayPreviewMetrics({
@@ -796,10 +795,11 @@ export default function ConfigurePage({
           gridRows,
           displayWidth: effectivePreviewWidth,
           displayHeight: effectivePreviewHeight,
+          gapless: config.gapless,
         })
       : null;
 
-  const gridMargin = previewMetrics?.gridMargin ?? 8;
+  const gridMargin = previewMetrics?.gridMargin ?? 4;
   const cellHeight = previewMetrics?.cellHeight ?? 80;
   const contentScale = previewMetrics?.contentScale ?? 1;
 

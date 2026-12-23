@@ -303,6 +303,7 @@ export default function EditableWidget({
       {/* Widget Content */}
       <div
         ref={contentRef}
+        data-widget-frame=""
         className={`h-full rounded-xl overflow-hidden ${hasLayoutIssue ? 'ring-2 ring-inset ring-amber-400/80' : ''}`}
         style={{ backgroundColor: `${theme.primary}40`, ...widgetSurfaceStyle(theme, ownTheme, widget.appearance) }}
         title={hasLayoutIssue ? layoutIssueMessage : undefined}
